@@ -1,0 +1,25 @@
+version: '3'
+
+tasks:
+  build:
+    desc: Compiles the application and saves its classpath
+    dir: ..
+    cmds:
+      - ./mvnw -q compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
+
+  data:
+    desc: Reads algorithms, file header and data structures from the application
+    deps: [build]
+    cmds:
+      - java -Xmx512m -cp "../target/classes:$(cat ../target/classpath.txt)" src/ReportData.java
+
+  gui:
+    desc: Runs the application, takes screenshots and saves benchmark results
+    deps: [build]
+    cmds:
+      - java -Xmx768m -cp "../target/classes:$(cat ../target/classpath.txt)" src/Gui.java
+
+  report:
+    desc: Builds the report
+    cmds:
+      - typst compile --root .. spr.typ
