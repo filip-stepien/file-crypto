@@ -10,6 +10,7 @@ import javafx.scene.input.Clipboard;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import lombok.Getter;
@@ -139,6 +140,8 @@ public class AlgorithmSettingsController {
         Button saveButton = new Button("Save...");
         saveButton.setOnAction(event -> savePrivateKey(privateKeyField.getText()));
 
+        copyButton.setMinWidth(Region.USE_PREF_SIZE);
+        saveButton.setMinWidth(Region.USE_PREF_SIZE);
         copyButton.disableProperty().bind(privateKeyField.textProperty().isEmpty());
         saveButton.disableProperty().bind(privateKeyField.textProperty().isEmpty());
 
